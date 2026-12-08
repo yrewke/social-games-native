@@ -1,3 +1,8 @@
 import { router } from 'expo-router';
-import { Button, Page, Txt, useApp } from '../ui';
-export default function NotFound() { const { t } = useApp(); return <Page><Txt>{t.roomNotFound}</Txt><Button label={t.newRoom} onPress={() => router.replace('/create')} /></Page>; }
+import { useApp } from '../context';
+import { AppShell } from '../components/app/AppShell';
+import { StatusMessage } from '../components/ui/StatusMessage';
+export default function NotFound() {
+  const { t } = useApp();
+  return <AppShell><StatusMessage action={{ label: t.newRoom, onClick: () => router.replace('/create') }}>{t.roomNotFound}</StatusMessage></AppShell>;
+}

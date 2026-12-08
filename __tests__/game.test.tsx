@@ -21,8 +21,11 @@ const show = async (game: GameController) => render(<AppProvider><Game game={gam
 
 describe('game screen', () => {
   it('shows the turn timer as minutes and seconds, like the site', async () => {
-    await show(ctl({ deadline: Date.now() + 245_000 }));
-    expect(await screen.findByText(/^4:0[45]$/)).toBeTruthy();
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    try {
+      await show(ctl({ deadline: 1_245_000 }));
+      expect(await screen.findByText('4:05')).toBeTruthy();
+    } finally { clock.mockRestore(); }
   });
 
   it('shows the current player picture', async () => {
