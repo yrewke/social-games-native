@@ -1,0 +1,31 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": [
+        "../src/*"
+      ]
+    },
+    "types": [
+      "jest"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../src/game/**/*.ts",
+    "../src/i18n/strings.ts",
+    "../src/content/**/*",
+    "../src/lib/**/*.ts",
+    "../src/services/rooms.ts",
+    "../src/hooks/useLocalGame.ts",
+    "../src/hooks/useRoomGame.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "../src/**/*.test.ts"
+  ]
+}
