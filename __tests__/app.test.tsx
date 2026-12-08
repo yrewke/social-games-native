@@ -1,7 +1,11 @@
 // End-to-end screen tests for the app, driven like a player would.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import path from 'path';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
 import { strings } from '@shared/i18n/strings';
-import App from '../App';
+
+// The real route tree in src/app, opened at the start screen.
+const render = () => renderRouter(path.join(__dirname, '..', 'src', 'app'), { initialUrl: '/' });
 
 const ar = strings.ar;
 const en = strings.en;
@@ -13,7 +17,7 @@ jest.mock('../src/services/firebase', () => ({
 }));
 
 async function openOnePhone() {
-  render(<App />);
+  await render();
   fireEvent.press(await screen.findByRole('button', { name: /هاتف واحد/ }));
   await screen.findByLabelText(ar.playerName);
 }
@@ -26,7 +30,7 @@ async function addPlayer(name: string) {
 
 describe('app', () => {
   it('opens in Arabic with both ways to play', async () => {
-    render(<App />);
+    await render();
     expect(await screen.findByText(ar.appName)).toBeTruthy();
     expect(screen.getByRole('button', { name: ar.createRoom })).toBeTruthy();
     expect(screen.getByRole('button', { name: /هاتف واحد/ })).toBeTruthy();
@@ -34,7 +38,7 @@ describe('app', () => {
   });
 
   it('switches to English', async () => {
-    render(<App />);
+    await render();
     fireEvent.press(await screen.findByRole('button', { name: ar.switchLang }));
     expect(await screen.findByText(en.appName)).toBeTruthy();
     expect(screen.getByRole('button', { name: en.createRoom })).toBeTruthy();
@@ -61,7 +65,7 @@ describe('app', () => {
   });
 
   it('opens the create-room form with the zodiac avatars', async () => {
-    render(<App />);
+    await render();
     fireEvent.press(await screen.findByRole('button', { name: ar.createRoom }));
     expect(await screen.findByLabelText(ar.yourName)).toBeTruthy();
     expect(screen.getByLabelText(ar.roomName)).toBeTruthy();
