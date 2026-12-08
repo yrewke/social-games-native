@@ -1,8 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApps, initializeApp } from 'firebase/app';
-import { initializeAuth, onAuthStateChanged, signInAnonymously, signOut, type User } from 'firebase/auth';
+import { browserLocalPersistence, initializeAuth, onAuthStateChanged, signInAnonymously, signOut, type User } from 'firebase/auth';
 import * as firebaseAuth from '@firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { Platform } from 'react-native';
 
 const app = getApps()[0] ?? initializeApp({
   apiKey: 'AIzaSyAvXQyFMBpB5BFlW3v8U9cBcYZjKRUWstI',
@@ -14,7 +15,8 @@ const app = getApps()[0] ?? initializeApp({
 });
 // Firebase's public type entry omits its React Native persistence export.
 const getReactNativePersistence = (firebaseAuth as unknown as { getReactNativePersistence: (storage: typeof AsyncStorage) => import('firebase/auth').Persistence }).getReactNativePersistence;
-export const auth = initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });
+// The web build (used for previews) has no React Native persistence; it keeps the guest in browser storage.
+export const auth = initializeAuth(app, { persistence: Platform.OS === 'web' ? browserLocalPersistence : getReactNativePersistence(AsyncStorage) });
 export const db = getFirestore(app);
 export function ensureUser(): Promise<User> {
   return new Promise((resolve, reject) => {

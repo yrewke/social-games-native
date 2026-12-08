@@ -3,7 +3,7 @@ import { useFonts } from 'expo-font';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Image, Pressable, ScrollView, Text, TextInput, useColorScheme, View, type TextInputProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SvgUri } from 'react-native-svg';
+import { Image as Picture } from 'expo-image';
 import { strings } from '@shared/i18n/strings';
 import { PACKS } from '@shared/content/packs';
 import { ZODIAC } from '@shared/lib/avatars';
@@ -34,7 +34,7 @@ export function Txt({ children, size = 17, color }: { children: ReactNode; size?
 }
 export function Page({ children }: { children: ReactNode }) {
   const { dark, t } = useApp();
-  return <SafeAreaView style={{ flex: 1, backgroundColor: dark ? '#101319' : '#F1F4F8' }}><ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center', padding: 24, gap: 16 }} keyboardShouldPersistTaps="handled">{children}<View style={{ flex: 1, minHeight: 24 }} /><SvgUri width={36} height={36} uri={Image.resolveAssetSource(logo)?.uri ?? null} /><Txt size={14}>{t.credit}</Txt></ScrollView></SafeAreaView>;
+  return <SafeAreaView style={{ flex: 1, backgroundColor: dark ? '#101319' : '#F1F4F8' }}><ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center', padding: 24, gap: 16 }} keyboardShouldPersistTaps="handled">{children}<View style={{ flex: 1, minHeight: 24 }} /><Picture source={logo} style={{ width: 36, height: 36 }} accessibilityLabel="IREWAK" /><Txt size={14}>{t.credit}</Txt></ScrollView></SafeAreaView>;
 }
 export function Button({ label, onPress, disabled, quiet, selected, children }: { label: string; onPress: () => void; disabled?: boolean; quiet?: boolean; selected?: boolean; children?: ReactNode }) {
   const { dark } = useApp();
