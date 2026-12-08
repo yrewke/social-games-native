@@ -9,7 +9,7 @@ const web = path.resolve(app, '..');
 const config = getDefaultConfig(app);
 
 config.watchFolders = [path.join(web, 'src'), path.join(web, 'public')];
-config.resolver.nodeModulesPaths = [path.join(app, 'node_modules')];
+config.resolver.nodeModulesPaths = [path.join(app, 'node_modules'), path.join(app, 'node_modules', 'expo-router', 'node_modules'), path.join(app, 'node_modules', 'expo', 'node_modules')];
 config.resolver.disableHierarchicalLookup = true;
 
 // Shared code imports the web Firebase setup (`./firebase`, `../services/firebase`).

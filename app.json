@@ -2,14 +2,17 @@
   "expo": {
     "name": "native",
     "slug": "native",
+    "scheme": "socialgames",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "associatedDomains": ["applinks:social-games.pages.dev"]
     },
     "android": {
+      "intentFilters": [{ "action": "VIEW", "autoVerify": true, "data": [{ "scheme": "https", "host": "social-games.pages.dev", "pathPrefix": "/room/" }], "category": ["BROWSABLE", "DEFAULT"] }],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

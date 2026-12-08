@@ -3,14 +3,13 @@
   "compilerOptions": {
     "strict": true,
     "resolveJsonModule": true,
-    "baseUrl": ".",
     "paths": {
       "@shared/*": [
         "../src/*"
       ]
     },
     "types": [
-      "jest"
+      "jest", "node"
     ]
   },
   "include": [

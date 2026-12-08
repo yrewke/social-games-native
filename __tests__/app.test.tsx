@@ -1,5 +1,6 @@
 // End-to-end screen tests for the app, driven like a player would.
 import path from 'path';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { strings } from '@shared/i18n/strings';
@@ -10,6 +11,8 @@ const render = () => renderRouter(path.join(__dirname, '..', 'src', 'app'), { in
 const ar = strings.ar;
 const en = strings.en;
 
+beforeEach(async () => { await AsyncStorage.clear(); });
+
 jest.mock('../src/services/firebase', () => ({
   auth: {}, db: {},
   ensureUser: jest.fn(async () => ({ uid: 'u1', isAnonymous: true })),
@@ -18,13 +21,13 @@ jest.mock('../src/services/firebase', () => ({
 
 async function openOnePhone() {
   await render();
-  fireEvent.press(await screen.findByRole('button', { name: /هاتف واحد/ }));
+  await fireEvent.press(await screen.findByRole('button', { name: /هاتف واحد/ }));
   await screen.findByLabelText(ar.playerName);
 }
 
 async function addPlayer(name: string) {
-  fireEvent.changeText(screen.getByLabelText(ar.playerName), name);
-  fireEvent.press(screen.getByRole('button', { name: ar.add }));
+  await fireEvent.changeText(screen.getByLabelText(ar.playerName), name);
+  await fireEvent.press(screen.getByRole('button', { name: ar.add }));
   await screen.findByText(name);
 }
 
@@ -39,7 +42,7 @@ describe('app', () => {
 
   it('switches to English', async () => {
     await render();
-    fireEvent.press(await screen.findByRole('button', { name: ar.switchLang }));
+    await fireEvent.press(await screen.findByRole('button', { name: ar.switchLang }));
     expect(await screen.findByText(en.appName)).toBeTruthy();
     expect(screen.getByRole('button', { name: en.createRoom })).toBeTruthy();
   });
@@ -57,16 +60,16 @@ describe('app', () => {
     await openOnePhone();
     await addPlayer('سارة');
     await addPlayer('خالد');
-    fireEvent.press(screen.getByRole('button', { name: ar.start }));
+    await fireEvent.press(screen.getByRole('button', { name: ar.start }));
     const first = await screen.findByRole('button', { name: `${ar.card} 1` });
-    fireEvent.press(first);
-    fireEvent.press(await screen.findByRole('button', { name: ar.next }));
+    await fireEvent.press(first);
+    await fireEvent.press(await screen.findByRole('button', { name: ar.next }));
     await waitFor(() => expect(screen.getByRole('button', { name: `${ar.card} 1` })).toBeDisabled());
   });
 
   it('opens the create-room form with the zodiac avatars', async () => {
     await render();
-    fireEvent.press(await screen.findByRole('button', { name: ar.createRoom }));
+    await fireEvent.press(await screen.findByRole('button', { name: ar.createRoom }));
     expect(await screen.findByLabelText(ar.yourName)).toBeTruthy();
     expect(screen.getByLabelText(ar.roomName)).toBeTruthy();
   });
