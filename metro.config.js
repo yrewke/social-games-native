@@ -8,7 +8,7 @@ const app = __dirname;
 const web = path.resolve(app, '..');
 const config = getDefaultConfig(app);
 
-config.watchFolders = [path.join(web, 'src')];
+config.watchFolders = [path.join(web, 'src'), path.join(web, 'public')];
 config.resolver.nodeModulesPaths = [path.join(app, 'node_modules')];
 config.resolver.disableHierarchicalLookup = true;
 
